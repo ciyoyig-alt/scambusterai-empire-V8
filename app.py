@@ -1,5 +1,4 @@
 from flask import Flask, send_file, jsonify, request
-from flask_cors import CORS
 import os
 
 app = Flask(__name__)
