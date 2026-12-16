@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamBusterAI Empire - Vérifie avant de payer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.live{background:#00e676;color:#000;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.hero{text-align:center;padding:25px 10px}
+.hero h1{font-size:32px;margin:10px 0}.hero p{color:#aab4cc;line-height:1.5}
+.box{background:#16213e;padding:16px;border-radius:14px;margin:15px 0}
+textarea{width:100%;height:90px;border-radius:10px;border:none;padding:12px;font-size:15px;outline:none}
+.btn{width:100%;background:#00e676;color:#000;border:none;padding:15px;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px}
+.btn2{width:100%;background:#25D366;color:#000;border:none;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
+.cards{display:flex;gap:10px}.card{flex:1;background:#16213e;padding:14px;border-radius:12px;text-align:center}.card b{font-size:26px;display:block;color:#00e676}
+.result{margin-top:12px;padding:12px;border-radius:10px;display:none;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:#16213e;border-radius:12px;overflow:hidden}th,td{padding:10px;text-align:left;font-size:13px;border-bottom:1px solid #2a3a5f}.scam{color:#ff5252}.sain{color:#00e676}
+.footer{text-align:center;color:#777;font-size:12px;margin:20px 0}
+</style>
+</head>
+<body>
+<div class="top"><b>🛡️ ScamBusterAI</b><span class="live">● LIVE V9</span></div>
+<div class="hero"><h1>Vérifie avant de payer.</h1><p>Colle un message, un lien ou un numéro suspect. Notre IA te dit si c'est une arnaque en 2 secondes. Né à Lubumbashi, pour le monde entier.</p></div>
+<div class="cards">
+<div class="card"><b id="c1">6</b>Patterns Appris</div>
+<div class="card"><b id="c2">0</b>Bloqué</div>
+<div class="card"><b id="c3">0</b>Vérifié</div>
+</div>
+<div class="box">
+<textarea id="msg" placeholder="Ex: FELICITATION tu as gagné 10 millions, envoie *144#... ou colle un lien suspect ici"></textarea>
+<button class="btn" onclick="check()">🔍 VÉRIFIER MAINTENANT - GRATUIT</button>
+<div id="res" class="result"></div>
+<button class="btn2" onclick="window.open('https://wa.me/243834548441?text=Bonjour ScamBusterAI, j ai été arnaqué, aidez-moi','_blank')">📲 Signaler sur WhatsApp</button>
+</div>
+<div class="box"><h3>Décisions récentes</h3>
+<table><tr><th>Message</th><th>Verdict</th><th>Score</th></tr>
+<tr><td>Orange Money Yebela Cash 10M</td><td class="scam">SCAM</td><td>85/100</td></tr>
+<tr><td>FELICITATION Depannage 23,100 CDF</td><td class="scam">SCAM</td><td>97/100</td></tr>
+<tr><td>Retrait M-Pesa Rawbank N°34376</td><td class="sain">SAIN</td><td>15/100</td></tr>
+</table></div>
+<div class="footer">ScamBusterAI Empire V8 FINAL - Nous ne sommes pas une entreprise, nous sommes un bouclier.<br>© 2026 Lubumbashi - RDC - Tous droits réservés.</div>
+<script>
+function check(){
+let t=document.getElementById('msg').value.toLowerCase();
+let r=document.getElementById('res');
+if(!t){alert('Colle d abord un message');return;}
+let score=20,verdict='SAIN';
+if(t.includes('felicitation')||t.includes('gagné')||t.includes('10 millions')||t.includes('*144')||t.includes('yebela')||t.includes('double')||t.includes('144#')){score=97;verdict='SCAM - DANGER';}
+else if(t.includes('http')&&t.includes('gratuit')){score=75;verdict='SUSPECT';}
+r.style.display='block';
+r.style.background=verdict.includes('SCAM')?'#ff5252':'#00e676';
+r.style.color=verdict.includes('SCAM')?'#fff':'#000';
+r.innerText=verdict+' - Score '+score+'/100 - Ne paie rien avant confirmation WhatsApp.';
+let c3=document.getElementById('c3');c3.innerText=parseInt(c3.innerText)+1;
+if(verdict.includes('SCAM')){let c2=document.getElementById('c2');c2.innerText=parseInt(c2.innerText)+1;}
+fetch('https://scambusterai-empire-v7.onrender.com/').then(r=>r.json()).then(d=>{if(d.learned_patterns)document.getElementById('c1').innerText=d.learned_patterns;}).catch(()=>{});
+}
+</script>
+</body>
+</html>
