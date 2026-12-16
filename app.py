@@ -1,9 +1,5 @@
 from flask import Flask, send_file, jsonify, request
 import os
-@app.route('/')
-def home():
-    return send_file('index.html')
-
 @app.route('/api/status')
 def status():
     return jsonify({
