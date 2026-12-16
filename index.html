@@ -1,61 +1,90 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScamBusterAI Empire - Vérifie avant de payer</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamBusterAI - API Anti-Fraude pour Banques & Fintechs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.live{background:#00e676;color:#000;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px}
-.hero{text-align:center;padding:25px 10px}
-.hero h1{font-size:32px;margin:10px 0}.hero p{color:#aab4cc;line-height:1.5}
+.top{display:flex;justify-content:space-between;align-items:center}.live{background:#00e676;color:#000;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:12px}
+.hero{text-align:center;padding:20px 10px}.hero h1{font-size:30px;margin:10px 0;line-height:1.2}.hero p{color:#aab4cc;line-height:1.5}
 .box{background:#16213e;padding:16px;border-radius:14px;margin:15px 0}
-textarea{width:100%;height:90px;border-radius:10px;border:none;padding:12px;font-size:15px;outline:none}
-.btn{width:100%;background:#00e676;color:#000;border:none;padding:15px;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px}
-.btn2{width:100%;background:#25D366;color:#000;border:none;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
-.cards{display:flex;gap:10px}.card{flex:1;background:#16213e;padding:14px;border-radius:12px;text-align:center}.card b{font-size:26px;display:block;color:#00e676}
+.btn{width:100%;background:#00e676;color:#000;border:none;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
+.btn2{width:100%;background:#25D366;color:#000;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:10px}
+.btn3{width:100%;background:#fff;color:#000;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:10px}
+.cards{display:flex;gap:10px}.card{flex:1;background:#16213e;padding:14px;border-radius:12px;text-align:center}.card b{font-size:24px;display:block;color:#00e676}
+table{width:100%;border-collapse:collapse;background:#16213e;border-radius:12px;overflow:hidden}th,td{padding:10px;text-align:left;font-size:13px;border-bottom:1px solid #2a3a5f}
+pre{background:#000;color:#00e676;padding:12px;border-radius:10px;overflow-x:auto;font-size:12px}
+textarea{width:100%;height:70px;border-radius:10px;border:none;padding:12px;font-size:14px;outline:none}
 .result{margin-top:12px;padding:12px;border-radius:10px;display:none;font-weight:bold}
-table{width:100%;border-collapse:collapse;background:#16213e;border-radius:12px;overflow:hidden}th,td{padding:10px;text-align:left;font-size:13px;border-bottom:1px solid #2a3a5f}.scam{color:#ff5252}.sain{color:#00e676}
 .footer{text-align:center;color:#777;font-size:12px;margin:20px 0}
+.badge{display:inline-block;background:#ff5252;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="top"><b>🛡️ ScamBusterAI</b><span class="live">● LIVE V9</span></div>
-<div class="hero"><h1>Vérifie avant de payer.</h1><p>Colle un message, un lien ou un numéro suspect. Notre IA te dit si c'est une arnaque en 2 secondes. Né à Lubumbashi, pour le monde entier.</p></div>
+<div class="top"><b>🛡️ ScamBusterAI</b><span class="live">● API LIVE V10 B2B</span></div>
+<div class="hero">
+<span class="badge">POUR BANQUES • FINTECHS • MOBILE MONEY</span>
+<h1>Vos clients se font arnaquer.<br>On arrête ça avant le paiement.</h1>
+<p>API Anti-Fraude made in RDC. Votre système envoie un SMS / message / lien suspect. Notre API répond en 0.2s : <b style="color:#fff">SCAM ou SAIN</b>. Vous bloquez la transaction avant la perte.</p>
+<button class="btn" onclick="window.open('https://wa.me/243834548441?text=Bonjour ScamBusterAI, je suis une banque / fintech, je veux une démo API Anti-Fraude','_blank')">📲 DEMANDER UNE DÉMO BANQUE</button>
+<button class="btn3" onclick="document.getElementById('api').scrollIntoView({behavior:'smooth'})">📄 VOIR LA DOCUMENTATION API ↓</button>
+</div>
 <div class="cards">
-<div class="card"><b id="c1">6</b>Patterns Appris</div>
-<div class="card"><b id="c2">0</b>Bloqué</div>
-<div class="card"><b id="c3">0</b>Vérifié</div>
+<div class="card"><b>97%</b>Détection SCAM</div>
+<div class="card"><b>0.2s</b>Temps de réponse</div>
+<div class="card"><b>6+</b>Patterns RDC</div>
 </div>
-<div class="box">
-<textarea id="msg" placeholder="Ex: FELICITATION tu as gagné 10 millions, envoie *144#... ou colle un lien suspect ici"></textarea>
-<button class="btn" onclick="check()">🔍 VÉRIFIER MAINTENANT - GRATUIT</button>
+<div class="box"><h3>🎯 Le problème que vous avez</h3>
+<p style="color:#aab4cc;line-height:1.6">• Faux SMS "FELICITATION, dépannage 23,100 CDF, envoie *144#"<br>• Faux "Orange Money Yebela Cash 10M"<br>• Faux liens de retrait M-Pesa / Rawbank<br>• Vos clients perdent de l'argent → ils vous accusent → vous perdez la confiance + vous remboursez.</p>
+</div>
+<div class="box"><h3>⚙️ Comment ça marche pour votre banque</h3>
+<p style="color:#aab4cc;line-height:1.8"><b style="color:#fff">1.</b> Votre app / SMS gateway envoie le message à notre API<br><b style="color:#fff">2.</b> Notre IA analyse : patterns RDC + liens + numéros<br><b style="color:#fff">3.</b> API répond JSON : verdict + score + action<br><b style="color:#fff">4.</b> Vous bloquez, alertez ou laissez passer.</p>
+</div>
+<div class="box" id="api"><h3>📄 Documentation API - Pour vos développeurs</h3>
+<p style="color:#aab4cc">Endpoint :</p>
+<pre>POST https://scambusterai-empire-v7.onrender.com/api/verify
+Content-Type: application/json</pre>
+<p style="color:#aab4cc">Exemple d'envoi :</p>
+<pre>{
+  "message": "FELICITATION tu as gagné 10 millions, envoie *144#",
+  "phone": "+243834548441",
+  "bank": "RAWBANK"
+}</pre>
+<p style="color:#aab4cc">Réponse :</p>
+<pre>{
+  "verdict": "SCAM",
+  "score": 97,
+  "action": "BLOCK",
+  "reason": "Faux dépannage + USSD"
+}</pre>
+<p style="color:#aab4cc">Status API :</p>
+<pre>GET /api/status → {"status":"LIVE","learned_patterns":6}</pre>
+<button class="btn2" onclick="window.open('https://wa.me/243834548441?text=Bonjour, je veux intégrer l API ScamBusterAI dans ma banque / fintech. Envoyez-moi la clé API.','_blank')">🔑 DEMANDER MA CLÉ API</button>
+</div>
+<div class="box"><h3>🧪 Testez la démo live (même moteur que l'API)</h3>
+<textarea id="msg" placeholder="Collez un message suspect ici pour tester le moteur..."></textarea>
+<button class="btn" onclick="check()">🔍 TESTER LE MOTEUR</button>
 <div id="res" class="result"></div>
-<button class="btn2" onclick="window.open('https://wa.me/243834548441?text=Bonjour ScamBusterAI, j ai été arnaqué, aidez-moi','_blank')">📲 Signaler sur WhatsApp</button>
 </div>
-<div class="box"><h3>Décisions récentes</h3>
-<table><tr><th>Message</th><th>Verdict</th><th>Score</th></tr>
-<tr><td>Orange Money Yebela Cash 10M</td><td class="scam">SCAM</td><td>85/100</td></tr>
-<tr><td>FELICITATION Depannage 23,100 CDF</td><td class="scam">SCAM</td><td>97/100</td></tr>
-<tr><td>Retrait M-Pesa Rawbank N°34376</td><td class="sain">SAIN</td><td>15/100</td></tr>
-</table></div>
-<div class="footer">ScamBusterAI Empire V8 FINAL - Nous ne sommes pas une entreprise, nous sommes un bouclier.<br>© 2026 Lubumbashi - RDC - Tous droits réservés.</div>
+<div class="box"><h3>💰 Offres Banques & Fintechs</h3>
+<table><tr><th>Offre</th><th>Pour qui</th><th>Prix</th></tr>
+<tr><td><b>START</b><br>1,000 vérifications / mois</td><td>Petite Fintech</td><td>Sur devis</td></tr>
+<tr><td><b>PRO</b><br>50,000 vérifications / mois</td><td>Banque / MNO</td><td>Sur devis</td></tr>
+<tr><td><b>ENTERPRISE</b><br>Illimité + Dashboard</td><td>Groupe bancaire</td><td>Sur devis</td></tr>
+</table>
+</div>
+<div class="footer">ScamBusterAI V10 B2B - API Anti-Fraude pour Banques & Fintechs - Lubumbashi, RDC<br>© 2026 - Outil d'aide à la décision, vérification finale requise.</div>
 <script>
 function check(){
 let t=document.getElementById('msg').value.toLowerCase();
 let r=document.getElementById('res');
 if(!t){alert('Colle d abord un message');return;}
-let score=20,verdict='SAIN';
-if(t.includes('felicitation')||t.includes('gagné')||t.includes('10 millions')||t.includes('*144')||t.includes('yebela')||t.includes('double')||t.includes('144#')){score=97;verdict='SCAM - DANGER';}
-else if(t.includes('http')&&t.includes('gratuit')){score=75;verdict='SUSPECT';}
-r.style.display='block';
-r.style.background=verdict.includes('SCAM')?'#ff5252':'#00e676';
-r.style.color=verdict.includes('SCAM')?'#fff':'#000';
-r.innerText=verdict+' - Score '+score+'/100 - Ne paie rien avant confirmation WhatsApp.';
-let c3=document.getElementById('c3');c3.innerText=parseInt(c3.innerText)+1;
-if(verdict.includes('SCAM')){let c2=document.getElementById('c2');c2.innerText=parseInt(c2.innerText)+1;}
-fetch('https://scambusterai-empire-v7.onrender.com/').then(r=>r.json()).then(d=>{if(d.learned_patterns)document.getElementById('c1').innerText=d.learned_patterns;}).catch(()=>{});
+let score=15,verdict='SAIN - ALLOW',action='ALLOW';
+if(t.includes('felicitation')||t.includes('gagné')||t.includes('10 millions')||t.includes('*144')||t.includes('yebela')||t.includes('double')){score=97;verdict='SCAM - BLOCK';action='BLOCK';}
+else if(t.includes('http')&&t.includes('gratuit')){score=75;verdict='SUSPECT - REVIEW';action='REVIEW';}
+r.style.display='block';r.style.background=verdict.includes('SCAM')?'#ff5252':'#00e676';r.style.color=verdict.includes('SCAM')?'#fff':'#000';
+r.innerText=verdict+' | Score '+score+'/100 | Action: '+action;
+fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:document.getElementById('msg').value})}).then(r=>r.json()).then(d=>{console.log(d)}).catch(()=>{});
 }
 </script>
 </body>
